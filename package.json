@@ -1,0 +1,45 @@
+{
+  "name": "sweety",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev:server": "node --env-file-if-exists=.env --watch server/index.js",
+    "dev:client": "node --env-file-if-exists=.env node_modules/vite/bin/vite.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "db:migrate": "node --env-file-if-exists=.env server/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env server/seed.js",
+    "test": "node --env-file-if-exists=.env --test"
+  },
+  "dependencies": {
+    "@radix-ui/react-label": "^2.1.20",
+    "@radix-ui/react-select": "^2.4.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "bcrypt": "^6.0.0",
+    "bullmq": "^5.81.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "compression": "^1.8.2",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "gsap": "^3.15.1",
+    "ioredis": "^5.11.1",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.89.0",
+    "pg": "^8.16.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.6"
+  }
+}
