@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sweety}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sweety_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-sweety}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sweety_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sweety} -d ${POSTGRES_DB:-sweety}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - sweety_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sweety}:${POSTGRES_PASSWORD:-sweety_dev_pass}@postgres:5432/${POSTGRES_DB:-sweety}
+      REDIS_URL: redis://redis:6379
+      REDIS_PREFIX: ${REDIS_PREFIX:-sweety}
+      APP_TIME_ZONE: ${APP_TIME_ZONE:-Asia/Kolkata}
+      TRUST_PROXY_HOPS: 0
+      SESSION_SECRET: ${SESSION_SECRET:-local-docker-dev-session-secret-change-me}
+      DEMO_EMAIL: ${DEMO_EMAIL:-demo@example.test}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-SweetyDemo123!}
+
+volumes:
+  sweety_pgdata:
+  sweety_redisdata:
